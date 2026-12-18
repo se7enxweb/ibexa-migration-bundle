@@ -69,6 +69,11 @@
         }
     },
     "replace": {
-        "mrk-te/ibexa-migration-bundle2": "*"
+        "mrk-te/ibexa-migration-bundle2": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "4.0.x-dev"
+        }
     }
 }
