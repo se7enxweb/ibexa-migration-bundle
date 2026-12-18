@@ -1,8 +1,12 @@
 {
-    "name": "mrk-te/ibexa-migration-bundle2",
+    "name": "se7enxweb/ibexa-migration-bundle2",
     "type": "symfony-bundle",
     "description": "The port of Kaliop eZ-Migration Bundle to Ibexa 5",
-    "keywords": ["migrations", "database", "ibexa"],
+    "keywords": [
+        "migrations",
+        "database",
+        "ibexa"
+    ],
     "license": "GPL-2.0",
     "authors": [
         {
@@ -26,18 +30,18 @@
         }
     ],
     "require": {
-        "php": "^8.3",
+        "php": ">=8.4",
         "ext-ctype": "*",
         "ext-json": "*",
         "ext-pdo": "*",
-        "doctrine/dbal": "^2.11|^3.0",
-        "ibexa/core": "^5.0",
+        "doctrine/dbal": "^4.4",
+        "ibexa/core": "~6.0.x-dev",
         "mtdowling/jmespath.php": "^2.0.0",
         "nikic/php-parser": "^5.0",
-        "symfony/expression-language": "*",
-        "symfony/process": "*",
-        "symfony/validator": "*",
-        "symfony/var-dumper": "*"
+        "symfony/expression-language": "^8.1",
+        "symfony/process": "^8.1",
+        "symfony/validator": "^8.1",
+        "symfony/var-dumper": "^8.1"
     },
     "require-dev": {
         "phpunit/phpunit": "^9.6"
@@ -51,7 +55,9 @@
         "php-http/httplug-bundle": "Required for usage of HTTP/CALL migration steps"
     },
     "autoload": {
-        "psr-4": { "Kaliop\\IbexaMigrationBundle\\": "" }
+        "psr-4": {
+            "Kaliop\\IbexaMigrationBundle\\": ""
+        }
     },
     "config": {
         "allow-plugins": {
@@ -61,5 +67,8 @@
             "symfony/runtime": true,
             "symfony/thanks": true
         }
+    },
+    "replace": {
+        "mrk-te/ibexa-migration-bundle2": "*"
     }
 }

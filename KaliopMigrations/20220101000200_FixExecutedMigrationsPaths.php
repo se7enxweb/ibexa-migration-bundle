@@ -73,7 +73,7 @@ class FixExecutedMigrationsPaths implements MigrationInterface
     private function tableExist($tableName)
     {
         /** @var \Doctrine\DBAL\Schema\AbstractSchemaManager $sm */
-        $sm = $this->connection->getSchemaManager();
+        $sm = $this->connection->createSchemaManager();
         foreach ($sm->listTables() as $table) {
             if ($table->getName() == $tableName) {
                 return true;
@@ -89,7 +89,7 @@ class FixExecutedMigrationsPaths implements MigrationInterface
         $q->select('migration, path')
             ->from($this->migrationsTableName)
             ->orderBy('migration', 'ASC');
-        $result = $q->execute();
+        $result = $q->executeQuery();
 
         return $result->fetchAllAssociative();
     }

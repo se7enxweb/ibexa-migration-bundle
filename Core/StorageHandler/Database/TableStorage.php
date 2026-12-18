@@ -76,7 +76,7 @@ abstract class TableStorage
     protected function tableExist($tableName)
     {
         /** @var \Doctrine\DBAL\Schema\AbstractSchemaManager $sm */
-        $sm = $this->getConnection()->getSchemaManager();
+        $sm = $this->getConnection()->createSchemaManager();
         foreach ($sm->listTables() as $table) {
             if ($table->getName() == $tableName) {
                 return true;

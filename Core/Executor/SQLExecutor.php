@@ -3,6 +3,11 @@
 namespace Kaliop\IbexaMigrationBundle\Core\Executor;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
+use Doctrine\DBAL\Platforms\OraclePlatform;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Platforms\SQLServerPlatform;
 use Kaliop\IbexaMigrationBundle\API\EmbeddedReferenceResolverBagInterface;
 use Kaliop\IbexaMigrationBundle\API\Exception\InvalidMatchResultsNumberException;
 use Kaliop\IbexaMigrationBundle\API\Exception\InvalidStepDefinitionException;
@@ -69,7 +74,7 @@ class SQLExecutor extends AbstractExecutor
     {
         $conn = $this->connection;
         // @see http://doctrine-orm.readthedocs.io/projects/doctrine-dbal/en/latest/reference/platforms.html
-        $dbType = strtolower(preg_replace('/([0-9]+|Platform)/', '', $conn->getDatabasePlatform()->getName()));
+        $dbType = $this->getDatabaseType($conn);
 
         if (!isset($step->dsl[$dbType])) {
             throw new MigrationBundleException("Current database type '$dbType' is not supported by the SQL migration");
@@ -80,7 +85,7 @@ class SQLExecutor extends AbstractExecutor
             $sql = $this->referenceResolver->resolveEmbeddedReferences($sql);
         }
 
-        $result = $conn->exec($sql);
+        $result = $conn->executeStatement($sql);
 
         $this->setExecReferences($result, $step);
 
@@ -91,7 +96,7 @@ class SQLExecutor extends AbstractExecutor
     {
         $conn = $this->connection;
         // @see http://doctrine-orm.readthedocs.io/projects/doctrine-dbal/en/latest/reference/platforms.html
-        $dbType = strtolower(preg_replace('/([0-9]+|Platform)/', '', $conn->getDatabasePlatform()->getName()));
+        $dbType = $this->getDatabaseType($conn);
 
         if (!isset($step->dsl[$dbType])) {
             throw new MigrationBundleException("Current database type '$dbType' is not supported by the SQL migration");
@@ -207,5 +212,23 @@ class SQLExecutor extends AbstractExecutor
     protected function isScalarReference($referenceDefinition)
     {
         return in_array($referenceDefinition['attribute'], $this->scalarReferences);
+    }
+
+    /**
+     * The key of the SQL in the step definition for the current database: mysql, postgresql, sqlite,
+     * oracle or mssql, the names the platforms had before DBAL 4 removed AbstractPlatform::getName().
+     */
+    protected function getDatabaseType(Connection $conn): string
+    {
+        $platform = $conn->getDatabasePlatform();
+
+        return match (true) {
+            $platform instanceof AbstractMySQLPlatform => 'mysql',
+            $platform instanceof PostgreSQLPlatform => 'postgresql',
+            $platform instanceof SQLitePlatform => 'sqlite',
+            $platform instanceof OraclePlatform => 'oracle',
+            $platform instanceof SQLServerPlatform => 'mssql',
+            default => strtolower(preg_replace('/([0-9]+|Platform)$/', '', (new \ReflectionClass($platform))->getShortName())),
+        };
     }
 }
