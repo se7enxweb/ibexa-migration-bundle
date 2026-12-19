@@ -35,7 +35,7 @@
         "ext-json": "*",
         "ext-pdo": "*",
         "doctrine/dbal": "^4.4",
-        "ibexa/core": "~6.0.x-dev",
+        "ibexa/core": "^6.0",
         "mtdowling/jmespath.php": "^2.0.0",
         "nikic/php-parser": "^5.0",
         "symfony/expression-language": "^8.1",
