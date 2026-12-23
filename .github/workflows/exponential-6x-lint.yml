@@ -20,6 +20,7 @@ jobs:
           tools: composer
       - run: php -v | head -1
       - name: PHP lint
-        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+        # Tests/dsl/bad/parsing holds deliberately invalid PHP: the tests check that it is rejected.
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './Tests/dsl/bad/parsing/*' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
       - name: composer validate
         run: composer validate --no-check-publish --no-check-lock --no-check-version

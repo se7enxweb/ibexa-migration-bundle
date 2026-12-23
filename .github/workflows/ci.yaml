@@ -4,6 +4,10 @@ on: [push, pull_request]
 
 jobs:
     test:
+        # The euts stacks below install Ibexa 4.x on PHP 8.1/8.2. The ibexa6 line needs PHP 8.4 and the
+        # Exponential 6 packages, so these jobs only apply to the upstream repository; the Exponential 6.x
+        # lint workflow covers this fork.
+        if: github.repository_owner == 'tanoconsulting'
         runs-on: ${{ matrix.operating-system }}
         env:
             APP_ENV: behat
